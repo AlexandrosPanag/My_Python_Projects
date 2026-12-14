@@ -42,6 +42,15 @@ print("Total:", total)
 
 Check a value's type with `type(value)`.
 
+### Type casting
+Converting a value from one type to another.
+
+```python
+int("42")     # 42
+float(3)      # 3.0
+str(7)        # "7"
+```
+
 ---
 
 ## 3. Arithmetic Operators
@@ -81,11 +90,12 @@ s[-1]   # "e"
 ```
 
 ### Slicing
-`s[start:stop]` takes characters from `start` up to, but not including, `stop`.
+`s[start:stop]` takes characters from `start` up to, but not including, `stop`. An optional third value is the stride (step size).
 
 ```python
 s[0:3]   # "sci"
 s[3:]    # "ence"
+s[::2]   # "sinc"
 ```
 
 ### Changing case
@@ -109,6 +119,16 @@ s[3:]    # "ence"
 "a,b,c".split(",")   # ["a", "b", "c"]
 ```
 
+### Escape sequences
+A backslash `\` before a character gives it special meaning.
+
+```python
+"line1\nline2"    # newline
+"tab\there"       # tab
+"say \"hi\""      # literal double quote
+"C:\\folder"      # literal backslash
+```
+
 ---
 
 ## Quick Reference
@@ -126,3 +146,63 @@ s[3:]    # "ence"
 | Trim spaces | `.strip()` |
 | Swap text | `.replace(old, new)` |
 | Break into pieces | `.split(sep)` |
+| Convert type | `int()` / `float()` / `str()` |
+
+---
+
+## 5. Glossary
+
+### Core concepts
+| Term | Meaning |
+|---|---|
+| Variable | A named container that holds a value. |
+| Data type | The kind of value (int, str, etc.), which determines what operations are allowed. |
+| Type casting | Converting a value from one data type to another (also: type conversion, coercion). |
+| Expression | Operators and operands combined into something that evaluates to a value. |
+| Operator | A symbol that performs an operation on values (`+`, `*`, `=`). |
+| Operand | A value an operator acts on. In `3 + 4`, the operands are 3 and 4. |
+| Assignment operator | `=`; stores the value on the right into the variable on the left. |
+| Immutable | Cannot be changed after creation (int, float, bool, str, tuple). |
+| Boolean | A logical value: `True` or `False` (1 or 0). |
+
+### Numbers
+| Term | Meaning |
+|---|---|
+| Integer | A whole number: positive, negative, or zero. |
+| Float | A number with a decimal part; `float()` converts a value to one. |
+| Arithmetic operations | Addition, subtraction, multiplication, division. |
+| Mathematical conventions | Agreed-upon notation and rules, such as order of operations. |
+
+### Strings and sequences
+| Term | Meaning |
+|---|---|
+| String | A sequence of Unicode characters representing text. |
+| Sequence | An ordered collection accessed by position (string, list, tuple). |
+| Substring | A contiguous part of a string. |
+| Slicing | Extracting a portion of a sequence with `[start:stop]`. |
+| Stride | The step size in a slice (`[::2]` takes every second item). |
+| Negative indexing | Counting from the end: `-1` is the last item. |
+| Concatenate | Join strings end to end. |
+| Replicate | Repeat a string with `*`, e.g. `"ab" * 3`. |
+| Manipulate | Modify a string, or build a new one from it. |
+
+### Symbols
+| Symbol | Name | Use |
+|---|---|---|
+| `*` | Asterisk | Multiplication, string repetition |
+| `/` | Forward slash | Division |
+| `\` | Backslash | Starts an escape sequence |
+| `:` | Colon | Starts an indented block; separates slice bounds |
+| `()` | Parentheses | Call a function; group expressions |
+| `' '` / `" "` | Single / double quotes | Delimit strings |
+| Special characters | | Anything that isn't a letter or digit (symbols, punctuation, accents) |
+| Escape sequence | | A backslash plus character(s) with special meaning, e.g. `\n` |
+
+### Industry terms
+| Term | Meaning |
+|---|---|
+| AI | Computer systems performing tasks usually requiring human intelligence. |
+| Data science | Extracting knowledge from data: analysis, preparation, and presenting findings. |
+| Data engineering | Turning raw data into usable information by blending, testing, and optimizing sources. |
+| Application development | Planning, designing, building, testing, and deploying software. |
+| Foundational | Forming the basic underlying principles. |
