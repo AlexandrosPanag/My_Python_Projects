@@ -1,6 +1,6 @@
 # Python Basics: Personal Study Notes
 
-> **Disclaimer:** These notes are my own independent write-up, composed in my own words with my own examples while studying an introductory Python course. They are not copied from, endorsed by, or affiliated with Coursera or any course provider. The course itself is here: [Python for Data Science & AI: Hands-On Development](https://www.coursera.org/learn/python-for-applied-data-science-ai/home/welcome).
+> **Disclaimer:** These notes are my own independent write-up, composed in my own words with my own examples while studying an introductory Python course. They are not copied from, endorsed by, or affiliated with Coursera or any course provider. The course itself can be found here: [Python for Data Science & AI: Hands-On Development](https://www.coursera.org/learn/python-for-applied-data-science-ai/home/welcome).
 
 ---
 
