@@ -115,8 +115,11 @@ s[::2]   # "sinc"
 ```
 
 ### Splitting into a list
+With no argument, `split()` breaks on whitespace. Pass a delimiter to split on a specific character.
+
 ```python
-"a,b,c".split(",")   # ["a", "b", "c"]
+"a,b,c".split(",")    # ["a", "b", "c"]
+"hello world".split() # ["hello", "world"]
 ```
 
 ### Escape sequences
@@ -131,6 +134,132 @@ A backslash `\` before a character gives it special meaning.
 
 ---
 
+## 5. Lists
+
+A list is an ordered, **mutable** collection written in square brackets. It can hold mixed types, including other lists and tuples.
+
+```python
+items = ["book", 4.5, 2024]
+nested = ["x", 1, [10, 20], ("a", 2)]
+```
+
+### Indexing
+Same rules as strings: start at 0, negatives count from the end.
+
+```python
+nums = [10, 20, 30, 40, 50]
+nums[0]    # 10
+nums[-1]   # 50
+```
+
+### Slicing
+`list[start:stop:step]`; `stop` is excluded.
+
+```python
+nums[1:4]    # [20, 30, 40]
+nums[:3]     # [10, 20, 30]
+nums[2:]     # [30, 40, 50]
+nums[::2]    # [10, 30, 50]
+```
+
+### Changing an element
+Assign to an index.
+
+```python
+nums[1] = 25     # [10, 25, 30, 40, 50]
+```
+
+### Adding elements
+```python
+a = [1, 2]
+
+a.append(3)          # [1, 2, 3]       adds ONE item to the end
+a.append([4, 5])     # [1, 2, 3, [4, 5]]   a list becomes a single nested item
+
+b = [1, 2]
+b.extend([3, 4])     # [1, 2, 3, 4]    adds EACH item of an iterable
+
+c = [1, 2, 4]
+c.insert(2, 3)       # [1, 2, 3, 4]    insert(index, value)
+```
+
+### Removing elements
+```python
+d = [10, 20, 30, 40, 50]
+
+del d[2]       # [10, 20, 40, 50]   by index
+d.remove(40)   # [10, 20, 50]       first match by value
+d.pop()        # returns 50; list is now [10, 20]   (last item)
+d.pop(0)       # returns 10; list is now [20]       (by index)
+```
+
+### Sorting and reversing
+Both change the list in place.
+
+```python
+e = [5, 2, 8, 1]
+e.sort()                # [1, 2, 5, 8]
+e.sort(reverse=True)    # [8, 5, 2, 1]
+e.reverse()             # [1, 2, 5, 8]
+```
+
+### Counting
+```python
+[1, 2, 2, 3, 2].count(2)   # 3
+len([1, 2, 2, 3, 2])       # 5
+```
+
+### Joining lists
+```python
+[1, "a"] + [2, 1, "d"]    # [1, "a", 2, 1, "d"]
+```
+
+### Copying vs. aliasing
+`B = A` does **not** copy. Both names point to the same list, so changing one changes the other.
+
+```python
+A = ["rock", 10]
+B = A
+A[0] = "jazz"
+B[0]     # "jazz"  (same list)
+```
+
+To get an independent copy, clone it with a full slice or `.copy()`.
+
+```python
+A = ["rock", 10]
+B = A[:]          # or A.copy()
+A[0] = "jazz"
+B[0]     # "rock"  (unaffected)
+```
+
+Note: this is a shallow copy. Nested lists inside are still shared.
+
+---
+
+## 6. Tuples
+
+A tuple is an ordered, **immutable** collection written in parentheses. Indexing and slicing work like lists; item assignment does not.
+
+```python
+point = (3, 7, 3, 9)
+point[0]       # 3
+point[1:3]     # (7, 3)
+point[0] = 1   # TypeError: tuples can't be changed
+```
+
+### Tuple tools
+```python
+point.count(3)    # 2    how many times 3 appears
+point.index(7)    # 1    position of first 7 (ValueError if absent)
+len(point)        # 4    number of items
+min(point)        # 3
+max(point)        # 9
+sum(point)        # 22   numeric tuples only
+```
+
+---
+
 ## Quick Reference
 
 | Task | Tool |
@@ -138,19 +267,29 @@ A backslash `\` before a character gives it special meaning.
 | Add a note to code | `# comment` |
 | Store a value | `name = value` |
 | Show output | `print()` |
-| Join strings | `+` |
-| Count characters | `len()` |
-| Grab one character | `s[i]` |
-| Grab a range | `s[a:b]` |
+| Join strings / lists | `+` |
+| Count characters / items | `len()` |
+| Grab one item | `x[i]` |
+| Grab a range | `x[a:b]` |
 | Change case | `.lower()` / `.upper()` |
 | Trim spaces | `.strip()` |
 | Swap text | `.replace(old, new)` |
 | Break into pieces | `.split(sep)` |
 | Convert type | `int()` / `float()` / `str()` |
+| Add one item to list | `.append(x)` |
+| Add many items to list | `.extend(iterable)` |
+| Insert at position | `.insert(i, x)` |
+| Remove by index | `del lst[i]` / `.pop(i)` |
+| Remove by value | `.remove(x)` |
+| Sort / reverse list | `.sort()` / `.reverse()` |
+| Count occurrences | `.count(x)` |
+| Independent list copy | `lst[:]` / `.copy()` |
+| Position of a value (tuple) | `.index(x)` |
+| Smallest / largest / total | `min()` / `max()` / `sum()` |
 
 ---
 
-## 5. Glossary
+## 7. Glossary
 
 ### Core concepts
 | Term | Meaning |
@@ -163,6 +302,7 @@ A backslash `\` before a character gives it special meaning.
 | Operand | A value an operator acts on. In `3 + 4`, the operands are 3 and 4. |
 | Assignment operator | `=`; stores the value on the right into the variable on the left. |
 | Immutable | Cannot be changed after creation (int, float, bool, str, tuple). |
+| Mutable | Can be changed after creation (list). |
 | Boolean | A logical value: `True` or `False` (1 or 0). |
 
 ### Numbers
@@ -182,9 +322,22 @@ A backslash `\` before a character gives it special meaning.
 | Slicing | Extracting a portion of a sequence with `[start:stop]`. |
 | Stride | The step size in a slice (`[::2]` takes every second item). |
 | Negative indexing | Counting from the end: `-1` is the last item. |
-| Concatenate | Join strings end to end. |
+| Concatenate | Join strings (or lists) end to end. |
 | Replicate | Repeat a string with `*`, e.g. `"ab" * 3`. |
 | Manipulate | Modify a string, or build a new one from it. |
+| Delimiter | The character a string is split on, e.g. the comma in `split(",")`. |
+
+### Lists and tuples
+| Term | Meaning |
+|---|---|
+| Index | The numeric position of an item in a sequence. |
+| List | An ordered, mutable collection in `[ ]`. |
+| Tuple | An ordered, immutable collection in `( )`. |
+| Nested list | A list stored as an item inside another list. |
+| Alias (copy by reference) | Two names pointing to the same list; edits show through both. |
+| Clone | An independent copy of a list, made with `[:]` or `.copy()`. |
+| Shallow copy | A copy whose nested objects are still shared with the original. |
+| In place | A method that changes the original object (`sort`, `append`, `reverse`). |
 
 ### Symbols
 | Symbol | Name | Use |
@@ -193,7 +346,8 @@ A backslash `\` before a character gives it special meaning.
 | `/` | Forward slash | Division |
 | `\` | Backslash | Starts an escape sequence |
 | `:` | Colon | Starts an indented block; separates slice bounds |
-| `()` | Parentheses | Call a function; group expressions |
+| `()` | Parentheses | Call a function; group expressions; define tuples |
+| `[]` | Square brackets | Define lists; index and slice |
 | `' '` / `" "` | Single / double quotes | Delimit strings |
 | Special characters | | Anything that isn't a letter or digit (symbols, punctuation, accents) |
 | Escape sequence | | A backslash plus character(s) with special meaning, e.g. `\n` |
