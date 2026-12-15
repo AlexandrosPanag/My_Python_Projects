@@ -1,7 +1,7 @@
 # Python Development Portfolio
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
-![License](https://img.shields.io/badge/license-CC%20BY%204.0-orange)
+![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-orange)
 
 ## 👤 Author
 **Alexandros Panagiotakopoulos**
@@ -79,6 +79,7 @@ Under the following terms:
 - **NonCommercial** — You may not use the material for commercial purposes
 - **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license
 
+© 2023-2027 Alexandros Panagiotakopoulos. Licensed under CC BY-NC-SA 4.0.
 
 
 
