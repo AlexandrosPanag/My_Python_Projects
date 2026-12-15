@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent study notes, written in my own words with my own examples. Not copied from, endorsed by, or affiliated with Coursera, IBM, or any course provider.
 >
-> **Source:** Topic inspired by the lab "Sets in Python" from [Python for Data Science & AI: Hands-On Development](https://www.coursera.org/learn/python-for-applied-data-science-ai/ungradedLti/o5YUI/hands-on-lab-sets). Authors: [Joseph Santarcangelo](https://www.linkedin.com/in/joseph-s-50398b136/); contributor: [Mavis Zhou](https://www.linkedin.com/in/jiahui-mavis-zhou-a4537814a).
+> **Source:** Topic inspired by the lab "Sets in Python" from [Python for Data Science & AI: Hands-On Development](https://www.coursera.org/learn/python-for-applied-data-science-ai/ungradedLti/o5YUI/hands-on-lab-sets). Authors: Joseph Santarcangelo; contributor: Mavis Zhou.
 
 Full notes: `python_sets_notes.py`
 
