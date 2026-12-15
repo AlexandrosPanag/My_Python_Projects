@@ -21,9 +21,9 @@ course "Python for Data Science & AI: Hands-On Development":
  
 Original lab authors:
     Author:             Joseph Santarcangelo
-                        https://www.linkedin.com/in/joseph-s-50398b136/
-    Other contributors: Mavis Zhou
-                        https://www.linkedin.com/in/jiahui-mavis-zhou-a4537814a
+
+   Other contributors: Mavis Zhou
+
  
 All examples below (planets, coordinates, temperatures, and so on) are my
 own and differ from the original lab material.
